@@ -4,6 +4,8 @@ import { customElement, property, state } from 'lit/decorators.js';
 @customElement('slide-controls')
 export class SlideControls extends LitElement {
   static override styles = css`
+    /* The playground's floating-surface look; colours come from theme.css tokens,
+       which reach this shadow root through inheritance. */
     :host {
       display: flex;
       position: fixed;
@@ -11,125 +13,83 @@ export class SlideControls extends LitElement {
       left: 50%;
       transform: translateX(-50%);
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       z-index: 1000;
-      
-      /* Glassmorphism */
-      background: rgba(15, 15, 35, 0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 14px 28px;
-      border-radius: 60px;
-      border: 1px solid rgba(129, 140, 248, 0.3);
-      box-shadow: 
-        0 8px 32px rgba(0, 0, 0, 0.4),
-        0 0 60px rgba(79, 70, 229, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      
-      /* Auto-hide animation */
+      background: color-mix(in oklab, var(--surface) 85%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-2);
+      box-shadow: var(--shadow);
       opacity: 1;
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
-    
+
     :host([hidden-controls]) {
       opacity: 0;
       pointer-events: none;
       transform: translateX(-50%) translateY(20px);
     }
-    
+
+    /* Next/previous: the playground's Run button (.btn.run), round */
     button {
-      width: 52px;
-      height: 52px;
-      border: none;
-      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
-      color: white;
+      width: 44px;
+      height: 44px;
+      color: #fff;
+      border: 1px solid color-mix(in oklab, var(--accent) 70%, black);
+      background: linear-gradient(140deg, color-mix(in oklab, var(--accent) 96%, white), color-mix(in oklab, var(--accent) 78%, black));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
       border-radius: 50%;
       cursor: pointer;
-      font-size: 1.4rem;
+      font-size: 1.2rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 
-        0 4px 15px rgba(79, 70, 229, 0.4),
-        0 0 20px rgba(79, 70, 229, 0.2);
-      position: relative;
-      overflow: hidden;
+      transition: transform .12s, filter .15s, box-shadow .2s;
     }
-    
-    /* Glow ring effect */
-    button::before {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #818CF8, #F97316, #818CF8);
-      opacity: 0;
-      z-index: -1;
-      transition: opacity 0.3s ease;
-    }
-    
-    button:hover:not(:disabled)::before {
-      opacity: 1;
-      animation: rotate-glow 2s linear infinite;
-    }
-    
-    @keyframes rotate-glow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    
+
     button:hover:not(:disabled) {
-      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
-      transform: scale(1.15);
-      box-shadow: 
-        0 6px 25px rgba(99, 102, 241, 0.5),
-        0 0 40px rgba(139, 92, 246, 0.3);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 24px -8px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    
+
     button:active:not(:disabled) {
-      transform: scale(0.95);
-      box-shadow: 
-        0 2px 10px rgba(79, 70, 229, 0.4),
-        inset 0 2px 4px rgba(0, 0, 0, 0.2);
+      transform: translateY(1px);
     }
-    
+
     button:disabled {
-      opacity: 0.25;
       cursor: not-allowed;
-      background: rgba(100, 100, 120, 0.5);
+      color: var(--text-3);
+      background: var(--surface-3);
+      border-color: var(--border);
       box-shadow: none;
     }
-    
+
     button:focus-visible {
-      outline: 3px solid #F97316;
-      outline-offset: 4px;
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
-    
+
     .progress {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.95);
+      font-size: 0.875rem;
+      color: var(--text);
       font-weight: 600;
       min-width: 140px;
       text-align: center;
-      font-family: 'Inter', -apple-system, sans-serif;
-      text-shadow: 0 0 10px rgba(129, 140, 248, 0.5);
-      letter-spacing: 0.5px;
+      font-family: var(--ui);
+      letter-spacing: -0.005em;
     }
-    
+
     .arrow {
       display: inline-block;
       line-height: 1;
       font-weight: bold;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
     }
-    
+
     @media (prefers-reduced-motion: reduce) {
       button:hover:not(:disabled) {
         transform: none;
-      }
-      button::before {
-        animation: none;
       }
       :host {
         transition: opacity 0.2s ease;
@@ -146,7 +106,7 @@ export class SlideControls extends LitElement {
       button {
         width: 44px;
         height: 44px;
-        font-size: 1.2rem;
+        font-size: 1.1rem;
       }
       
       .progress {
