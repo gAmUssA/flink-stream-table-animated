@@ -107,6 +107,7 @@
 
     --accent-primary: var(--accent);
     --accent-hover: color-mix(in oklab, var(--accent) 85%, white);
+    --accent-strong: color-mix(in oklab, var(--accent) 78%, black);
     --accent-gradient-start: color-mix(in oklab, var(--accent) 96%, white);
     --accent-gradient-end: color-mix(in oklab, var(--accent) 78%, black);
 
@@ -165,13 +166,13 @@
     --feature-interop-bg: color-mix(in oklab, var(--tk-kw) 10%, var(--surface));
     --feature-interop-heading: var(--tk-kw);
 
-    --stream-insert-bg: color-mix(in oklab, var(--op-i) 10%, var(--surface));
+    --stream-insert-bg: color-mix(in oklab, var(--op-i) 6%, var(--surface));
     --stream-insert-border: var(--op-i);
     --stream-insert-heading: var(--op-i);
-    --stream-retract-bg: color-mix(in oklab, var(--op-uu) 10%, var(--surface));
+    --stream-retract-bg: color-mix(in oklab, var(--op-uu) 6%, var(--surface));
     --stream-retract-border: var(--op-uu);
     --stream-retract-heading: var(--op-uu);
-    --stream-upsert-bg: color-mix(in oklab, var(--accent) 10%, var(--surface));
+    --stream-upsert-bg: color-mix(in oklab, var(--accent) 6%, var(--surface));
     --stream-upsert-border: var(--accent);
     --stream-upsert-heading: var(--accent-text);
 
@@ -1217,7 +1218,7 @@ h2, h3 {
     display: flex;
     justify-content: space-between;
     padding: 4px 12px;
-    background: var(--accent-primary);
+    background: var(--accent-strong);
     font-size: 0.7em;
     color: white;
     font-family: var(--ui);
@@ -1333,7 +1334,7 @@ h2, h3 {
 }
 
 .docs-links-list a {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-size: 0.85em;
     text-decoration: none;
     padding: 6px 12px;
@@ -1344,9 +1345,9 @@ h2, h3 {
 }
 
 .docs-links-list a:hover {
-    background: var(--accent-primary);
+    background: var(--accent-strong);
     color: white;
-    border-color: var(--accent-primary);
+    border-color: var(--accent-strong);
 }
 
 .docs-links-list a::after {
