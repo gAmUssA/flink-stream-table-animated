@@ -9,10 +9,15 @@ This document provides comprehensive information about the automated testing set
 | Test Suite | File | Tests |
 |------------|------|-------|
 | Theme Functionality | `tests/theme.spec.cjs` | 10 |
-| Presentation Mode | `tests/presentation.spec.cjs` | 52 |
-| Responsive Design | `tests/responsive.spec.cjs` | 41 |
+| Presentation Mode | `tests/presentation.spec.cjs` | 41 |
+| Responsive Design | `tests/responsive.spec.cjs` | 33 |
+| Keyboard Navigation | `tests/keyboard-navigation.spec.cjs` | 19 |
+| Live SQL Embed | `tests/live-sql.spec.cjs` | 7 |
 
-**Total Tests**: ~103
+**Total Tests**: 110 per browser (Chromium, Firefox, WebKit)
+
+Every spec imports `test` from `tests/fixtures.cjs`, which answers requests to
+`https://sql.selectstar.stream` with a stub page: no test reaches the live playground.
 
 ---
 
@@ -262,12 +267,13 @@ Tests run automatically on GitHub Actions for:
 
 **Steps**:
 1. Checkout code
-2. Setup Node.js 18
-3. Install npm dependencies
-4. Install Playwright browsers
-5. Run Playwright tests
-6. Upload test results (always)
-7. Upload screenshots (on failure)
+2. Setup Bun and Node.js 22
+3. Install dependencies (`bun install`)
+4. Build the site (`bun run build`)
+5. Install Playwright browsers
+6. Run Playwright tests
+7. Upload test results (always)
+8. Upload screenshots (on failure)
 
 **Timeout**: 60 minutes
 
