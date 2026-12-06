@@ -1,4 +1,5 @@
 import { LitElement, html, css } from 'lit';
+import { opLegend } from '../changelog-entry.js';
 import { customElement, state } from 'lit/decorators.js';
 
 interface TableState {
@@ -238,11 +239,7 @@ export class SectionTableToStream extends LitElement {
                 ${this.changelog.length === 0
                   ? html`<div style="text-align: center; color: var(--ui-muted-text);">Waiting...</div>`
                   : this.changelog.map(entry => html`
-                      <div class="changelog-entry ${entry.type}">
-                        <span class="badge ${entry.type === 'insert' ? 'badge-insert' : entry.type === 'delete' ? 'badge-delete' : 'badge-update'}">
-                          ${entry.type === 'insert' ? '+I' : entry.type === 'update-before' ? '-U' : entry.type === 'delete' ? '-D' : '+U'}
-                        </span>${entry.data}
-                      </div>
+                      <changelog-entry .operation=${entry.type} .data=${entry.data}></changelog-entry>
                     `)
                 }
               </div>
@@ -250,12 +247,7 @@ export class SectionTableToStream extends LitElement {
           </div>
         </div>
 
-        <div class="legend">
-          <div class="legend-item"><div class="legend-color" style="background: var(--legend-insert);"></div><span>+I Insert</span></div>
-          <div class="legend-item"><div class="legend-color" style="background: var(--legend-update-before);"></div><span>-U Retract</span></div>
-          <div class="legend-item"><div class="legend-color" style="background: var(--legend-update-after);"></div><span>+U Update</span></div>
-          <div class="legend-item"><div class="legend-color" style="background: var(--legend-delete);"></div><span>-D Delete</span></div>
-        </div>
+        ${opLegend()}
       </div>
     `;
   }

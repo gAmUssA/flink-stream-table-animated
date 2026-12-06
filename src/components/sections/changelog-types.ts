@@ -47,13 +47,13 @@ export class SectionChangelogTypes extends LitElement {
                     <div class="code-line"><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> orders</div>
                     <div class="code-line"><span class="keyword">WHERE</span> amount > 100;</div>
                   </div>
-                  <div class="output-panel">
-                    <div class="output-line insert-color">+I[Alice, 150]</div>
-                    <div class="output-line insert-color">+I[Bob, 200]</div>
-                    <div class="output-line insert-color">+I[Alice, 300]</div>
-                    <div class="output-line insert-color">+I[Charlie, 250]</div>
-                    <div class="output-line insert-color">+I[Diana, 180]</div>
-                    <div class="output-line insert-color">+I[Bob, 400]</div>
+                  <div class="output-panel rv-log">
+                    <changelog-entry operation="insert" data="Alice, 150"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, 200"></changelog-entry>
+                    <changelog-entry operation="insert" data="Alice, 300"></changelog-entry>
+                    <changelog-entry operation="insert" data="Charlie, 250"></changelog-entry>
+                    <changelog-entry operation="insert" data="Diana, 180"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, 400"></changelog-entry>
                   </div>
                 </div>
                 <div class="stream-type-footer footer-insert">
@@ -77,15 +77,15 @@ export class SectionChangelogTypes extends LitElement {
                     <div class="code-line"><span class="keyword">FROM</span> orders</div>
                     <div class="code-line"><span class="keyword">GROUP BY</span> user_id;</div>
                   </div>
-                  <div class="output-panel">
-                    <div class="output-line insert-color">+I[Alice, 100]</div>
-                    <div class="output-line update-before-color">-U[Alice, 100]</div>
-                    <div class="output-line update-after-color">+U[Alice, 300]</div>
-                    <div class="output-line insert-color">+I[Bob, 50]</div>
-                    <div class="output-line update-before-color">-U[Alice, 300]</div>
-                    <div class="output-line update-after-color">+U[Alice, 450]</div>
-                    <div class="output-line update-before-color">-U[Bob, 50]</div>
-                    <div class="output-line update-after-color">+U[Bob, 150]</div>
+                  <div class="output-panel rv-log">
+                    <changelog-entry operation="insert" data="Alice, 100"></changelog-entry>
+                    <changelog-entry operation="update-before" data="Alice, 100"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, 300"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, 50"></changelog-entry>
+                    <changelog-entry operation="update-before" data="Alice, 300"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, 450"></changelog-entry>
+                    <changelog-entry operation="update-before" data="Bob, 50"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Bob, 150"></changelog-entry>
                   </div>
                 </div>
                 <div class="stream-type-footer footer-retract">
@@ -110,13 +110,13 @@ export class SectionChangelogTypes extends LitElement {
                     <div class="code-line"><span class="keyword">FROM</span> orders</div>
                     <div class="code-line"><span class="keyword">GROUP BY</span> user_id;</div>
                   </div>
-                  <div class="output-panel">
-                    <div class="output-line insert-color">+I[Alice, 100]</div>
-                    <div class="output-line update-after-color">+U[Alice, 300]</div>
-                    <div class="output-line insert-color">+I[Bob, 50]</div>
-                    <div class="output-line update-after-color">+U[Alice, 450]</div>
-                    <div class="output-line update-after-color">+U[Bob, 150]</div>
-                    <div class="output-line delete-color">-D[Bob, 150]</div>
+                  <div class="output-panel rv-log">
+                    <changelog-entry operation="insert" data="Alice, 100"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, 300"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, 50"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, 450"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Bob, 150"></changelog-entry>
+                    <changelog-entry operation="delete" data="Bob, 150"></changelog-entry>
                   </div>
                 </div>
                 <div class="stream-type-footer footer-upsert">
@@ -144,17 +144,17 @@ export class SectionChangelogTypes extends LitElement {
                     <div class="code-line">  <span class="string">'connector'</span> = <span class="string">'upsert-kafka'</span></div>
                     <div class="code-line">);</div>
                   </div>
-                  <div class="output-panel">
+                  <div class="output-panel rv-log">
                     <div class="output-line comment-color">-- Kafka messages:</div>
                     <div class="output-line muted-color">{Alice, Laptop}</div>
                     <div class="output-line muted-color">{Bob, Mouse}</div>
                     <div class="output-line muted-color">{Alice, Keyboard}</div>
                     <div class="output-line muted-color">{Bob, null}</div>
                     <div class="output-line comment-color">-- Changelog:</div>
-                    <div class="output-line insert-color">+I[Alice, Laptop]</div>
-                    <div class="output-line insert-color">+I[Bob, Mouse]</div>
-                    <div class="output-line update-after-color">+U[Alice, Keyboard]</div>
-                    <div class="output-line delete-color">-D[Bob, null]</div>
+                    <changelog-entry operation="insert" data="Alice, Laptop"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, Mouse"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, Keyboard"></changelog-entry>
+                    <changelog-entry operation="delete" data="Bob, null"></changelog-entry>
                   </div>
                 </div>
                 <div class="stream-type-footer footer-upsert">

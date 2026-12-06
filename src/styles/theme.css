@@ -642,45 +642,52 @@ tr:nth-child(even) { background: var(--bg-tertiary); }
 .kafka-message .value { color: var(--ide-code-string); }
 .kafka-empty { display: flex; align-items: center; justify-content: center; height: 100px; color: var(--ide-text-muted); font-style: italic; }
 
-/* Changelog */
+/* Changelog: the playground's Changelog tab (flink-sql-playground css/style.css .rv-log).
+   Each op keeps its colour on the mark, the label and a left stripe; -U is red and +U amber,
+   as there. A retracted row's values read as superseded through muted text, not opacity. */
 .changelog {
-    padding: 15px;
     max-height: 280px;
     overflow-y: auto;
     background: var(--bg-code);
+}
+.changelog, .rv-log {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     font-family: var(--mono);
-    font-size: 0.875em;
 }
-.changelog-entry {
-    padding: 10px 14px;
-    margin: 6px 0;
-    border-radius: 6px;
-    animation: slideInFromLeft 0.5s;
-    font-size: 0.875em;
-    border: 1px solid transparent;
+changelog-entry { display: block; }
+.rv-log-row {
+    display: flex; align-items: center; gap: 10px; padding: 7px 11px;
+    border-radius: var(--r-sm); border: 1px solid var(--border);
+    background: var(--surface); font-size: 12px;
+    animation: logIn .3s both;
 }
-@keyframes slideInFromLeft { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-.changelog-entry.insert { background: var(--color-insert); color: var(--color-insert-text); border-color: var(--color-insert-border); }
-.changelog-entry.update-before { background: var(--color-update); color: var(--color-update-text); border-color: var(--color-update-border); }
-.changelog-entry.update-after { background: var(--color-update-after); color: var(--color-update-after-text); border-color: var(--color-update-after-border); }
-.changelog-entry.delete { background: var(--color-delete); color: var(--color-delete-text); border-color: var(--color-delete-border); }
-.badge {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 0.8em;
-    font-weight: 500;
-    margin-right: 8px;
-    color: white;
-}
-.badge-insert { background: var(--color-insert-badge); }
-.badge-update { background: var(--color-update-badge); }
-.badge-delete { background: var(--color-delete-badge); }
+@keyframes logIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.rv-op { font-weight: 700; font-size: 12px; width: 26px; flex: 0 0 auto; }
+.rv-op-label { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; width: 62px; flex: 0 0 auto; }
+.rv-log-vals { color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.rv-log-row.op-i { border-left: 3px solid var(--op-i); } .rv-log-row.op-i .rv-op, .rv-log-row.op-i .rv-op-label { color: var(--op-i); }
+.rv-log-row.op-uu { border-left: 3px solid var(--op-uu); } .rv-log-row.op-uu .rv-op, .rv-log-row.op-uu .rv-op-label { color: var(--op-uu); }
+.rv-log-row.op-du { border-left: 3px solid var(--op-du); } .rv-log-row.op-du .rv-op, .rv-log-row.op-du .rv-op-label { color: var(--op-du); }
+.rv-log-row.op-d { border-left: 3px solid var(--op-d); } .rv-log-row.op-d .rv-op, .rv-log-row.op-d .rv-op-label { color: var(--op-d); }
+.rv-log-row.op-du .rv-log-vals { color: var(--text-2); }
+@media (prefers-reduced-motion: reduce) { .rv-log-row { animation: none; } }
 
-/* Legend */
-.legend { display: flex; justify-content: center; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
-.legend-item { display: flex; align-items: center; gap: 8px; color: var(--text-primary); }
-.legend-color { width: 20px; height: 20px; border-radius: 4px; }
+/* Legend: the playground's op toggles, always on */
+.legend { display: flex; justify-content: center; gap: 6px; margin-top: 20px; flex-wrap: wrap; }
+.op-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--border-2); background: var(--surface); color: var(--text-2);
+}
+.op-chip-mark { font-weight: 700; }
+.op-chip-label { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+.op-chip.op-i { border-color: color-mix(in oklab, var(--op-i) 50%, transparent); } .op-chip.op-i .op-chip-mark { color: var(--op-i); }
+.op-chip.op-uu { border-color: color-mix(in oklab, var(--op-uu) 50%, transparent); } .op-chip.op-uu .op-chip-mark { color: var(--op-uu); }
+.op-chip.op-du { border-color: color-mix(in oklab, var(--op-du) 50%, transparent); } .op-chip.op-du .op-chip-mark { color: var(--op-du); }
+.op-chip.op-d { border-color: color-mix(in oklab, var(--op-d) 50%, transparent); } .op-chip.op-d .op-chip-mark { color: var(--op-d); }
 
 /* Info Box - Premium styling */
 .info-box {
@@ -837,10 +844,6 @@ h2, h3 {
     font-size: 0.85em;
 }
 .output-line { margin: 4px 0; }
-.insert-color { color: var(--legend-insert); }
-.update-before-color { color: var(--legend-update-before); }
-.update-after-color { color: var(--legend-update-after); }
-.delete-color { color: var(--op-d); }
 .stream-type-footer { padding: 12px 16px; font-size: 0.85em; border-top: 1px solid var(--ide-border); }
 .stream-type-footer strong { font-weight: 600; }
 .footer-insert { background: var(--stream-insert-bg); color: var(--stream-insert-heading); }
