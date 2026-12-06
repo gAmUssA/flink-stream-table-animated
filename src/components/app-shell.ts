@@ -163,11 +163,22 @@ export class AppShell extends LitElement {
     return html`
       <div class="container">
         <header class="header">
-          <div class="header-content">
-            <h1>Flink SQL &amp; Table API</h1>
-            <p>Interactive Tutorial: Dynamic Tables and Changelog Streams</p>
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+            </div>
+            <div class="header-content">
+              <h1>Flink SQL &amp; Table API</h1>
+              <p>Interactive Tutorial: Dynamic Tables and Changelog Streams</p>
+            </div>
           </div>
-          <theme-toggle></theme-toggle>
+          <div class="header-actions">
+            <a class="header-link" href="https://sql.selectstar.stream/" target="_blank" rel="noopener">
+              Playground
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </a>
+            <theme-toggle></theme-toggle>
+          </div>
         </header>
 
         <nav-bar

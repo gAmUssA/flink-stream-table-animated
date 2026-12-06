@@ -234,9 +234,8 @@ test.describe('Tablet Layouts (481px - 1024px)', () => {
       return parseFloat(window.getComputedStyle(el).fontSize);
     });
     
-    // Should be between mobile and desktop sizes (adjusted for new premium typography)
-    expect(fontSize).toBeGreaterThan(20); // Larger than very small
-    expect(fontSize).toBeLessThan(40); // Smaller than desktop
+    // At 768px and below the topbar title steps down from 18px to 16px (theme.css .header h1).
+    expect(fontSize).toBe(16);
   });
 
   test('should handle orientation changes properly', async ({ page }) => {
@@ -436,8 +435,8 @@ test.describe('Desktop Regression Testing (1025px+)', () => {
       return parseFloat(window.getComputedStyle(el).fontSize);
     });
     
-    // The header is a compact app bar: its title is 1.25rem (theme.css .header h1).
-    expect(fontSize).toBe(20);
+    // The header is the playground's topbar: an 18px title (theme.css .header h1).
+    expect(fontSize).toBe(18);
   });
 
   test('should have no visual regressions in animations', async ({ page }) => {

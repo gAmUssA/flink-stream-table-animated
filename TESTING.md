@@ -112,7 +112,7 @@ Tests run automatically on GitHub Actions for:
 
 **Expected Results**:
 - Theme: `light` (default)
-- Icon: 🌙
+- Icon: sun (`data-icon="sun"`)
 - localStorage: `null`
 
 ### Test 2: Toggle Button Functionality
@@ -128,7 +128,7 @@ Tests run automatically on GitHub Actions for:
 
 **Expected Results**:
 - Theme: `dark`
-- Icon: ☀️
+- Icon: moon (`data-icon="moon"`)
 - localStorage: `"dark"`
 
 ### Test 3: localStorage Persistence
@@ -143,7 +143,7 @@ Tests run automatically on GitHub Actions for:
 
 **Expected Results**:
 - Theme remains `dark` after reload
-- Icon remains ☀️
+- Icon remains the moon
 
 ### Test 4: System Preference Detection
 

@@ -37,11 +37,6 @@ export class SectionChangelogTypes extends LitElement {
           <!-- Insert-Only -->
           <div class="stream-type-card">
             <div class="stream-type-header collapsible-header" @click=${() => this.togglePanel('insert')}>
-              <div class="buttons">
-                <span class="window-btn close"></span>
-                <span class="window-btn minimize"></span>
-                <span class="window-btn maximize"></span>
-              </div>
               <span class="title">Insert-Only (Append)</span>
               <span class="collapse-icon ${this.isPanelExpanded('insert') ? 'expanded' : ''}">&rsaquo;</span>
             </div>
@@ -71,11 +66,6 @@ export class SectionChangelogTypes extends LitElement {
           <!-- Retract -->
           <div class="stream-type-card">
             <div class="stream-type-header collapsible-header" @click=${() => this.togglePanel('retract')}>
-              <div class="buttons">
-                <span class="window-btn close"></span>
-                <span class="window-btn minimize"></span>
-                <span class="window-btn maximize"></span>
-              </div>
               <span class="title">Retract Stream</span>
               <span class="collapse-icon ${this.isPanelExpanded('retract') ? 'expanded' : ''}">&rsaquo;</span>
             </div>
@@ -108,11 +98,6 @@ export class SectionChangelogTypes extends LitElement {
           <!-- Upsert -->
           <div class="stream-type-card">
             <div class="stream-type-header collapsible-header" @click=${() => this.togglePanel('upsert')}>
-              <div class="buttons">
-                <span class="window-btn close"></span>
-                <span class="window-btn minimize"></span>
-                <span class="window-btn maximize"></span>
-              </div>
               <span class="title">Upsert Stream (with Primary Key)</span>
               <span class="collapse-icon ${this.isPanelExpanded('upsert') ? 'expanded' : ''}">&rsaquo;</span>
             </div>
@@ -144,11 +129,6 @@ export class SectionChangelogTypes extends LitElement {
           <!-- Upsert Source -->
           <div class="stream-type-card">
             <div class="stream-type-header collapsible-header" @click=${() => this.togglePanel('upsert-source')}>
-              <div class="buttons">
-                <span class="window-btn close"></span>
-                <span class="window-btn minimize"></span>
-                <span class="window-btn maximize"></span>
-              </div>
               <span class="title">Upsert Source (Compacted Topic)</span>
               <span class="collapse-icon ${this.isPanelExpanded('upsert-source') ? 'expanded' : ''}">&rsaquo;</span>
             </div>

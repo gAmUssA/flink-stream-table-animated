@@ -18,11 +18,6 @@ export class SectionCoreConcept extends LitElement {
         <!-- First IDE Window - Duality Visualization -->
         <div class="ide-window">
           <div class="ide-titlebar">
-            <div class="ide-titlebar-buttons">
-              <span class="ide-titlebar-btn close"></span>
-              <span class="ide-titlebar-btn minimize"></span>
-              <span class="ide-titlebar-btn maximize"></span>
-            </div>
             <span class="ide-titlebar-title">concept.md — Table-Stream Duality</span>
           </div>
           <div class="ide-content">
@@ -45,11 +40,6 @@ export class SectionCoreConcept extends LitElement {
         <!-- Second IDE Window - SQL Example -->
         <div class="ide-window">
           <div class="ide-titlebar">
-            <div class="ide-titlebar-buttons">
-              <span class="ide-titlebar-btn close"></span>
-              <span class="ide-titlebar-btn minimize"></span>
-              <span class="ide-titlebar-btn maximize"></span>
-            </div>
             <span class="ide-titlebar-title">example.sql</span>
           </div>
           <div class="ide-content">

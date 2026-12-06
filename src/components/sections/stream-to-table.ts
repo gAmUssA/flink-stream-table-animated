@@ -128,11 +128,6 @@ export class SectionStreamToTable extends LitElement {
         <!-- Kafka Console with IDE Toolbar -->
         <div class="ide-window">
           <div class="ide-titlebar">
-            <div class="ide-titlebar-buttons">
-              <span class="ide-titlebar-btn close"></span>
-              <span class="ide-titlebar-btn minimize"></span>
-              <span class="ide-titlebar-btn maximize"></span>
-            </div>
             <span class="ide-titlebar-title">kafka-console-consumer --topic orders</span>
           </div>
           <!-- IDE Toolbar with Run/Pause/Reset buttons -->
