@@ -32,15 +32,15 @@ export async function encodeFiddle({ schema, query, mode }: Fiddle): Promise<str
   return 'f=v1.' + toBase64Url(deflated);
 }
 
-/** The playground's embed page for a fiddle, opened on `tab` in `theme`. Never autoruns. */
-export async function embedUrl(fiddle: Fiddle, tab: PlaygroundTab, theme: PlaygroundTheme): Promise<string> {
+/** The playground's embed page for an encoded fiddle, opened on `tab` in `theme`. Never autoruns. */
+export function embedUrl(fragment: string, tab: PlaygroundTab, theme: PlaygroundTheme): string {
   const params = new URLSearchParams({ tab, theme });
-  return `${PLAYGROUND_ORIGIN}/embed.html?${params}#${await encodeFiddle(fiddle)}`;
+  return `${PLAYGROUND_ORIGIN}/embed.html?${params}#${fragment}`;
 }
 
-/** The full playground with the same fiddle loaded. */
-export async function playgroundUrl(fiddle: Fiddle): Promise<string> {
-  return `${PLAYGROUND_ORIGIN}/#${await encodeFiddle(fiddle)}`;
+/** The full playground with the same encoded fiddle loaded. */
+export function playgroundUrl(fragment: string): string {
+  return `${PLAYGROUND_ORIGIN}/#${fragment}`;
 }
 
 /** The playground theme that matches this site's light or dark theme. */

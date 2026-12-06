@@ -23,6 +23,46 @@ async function decodeFragment(page, url) {
   }, fragment);
 }
 
+test.describe('Live SQL embed: theme updates that finish out of order', () => {
+  // Holds the first two Response.arrayBuffer() results (the fiddle encode the slide starts on load)
+  // until the test releases them, so an update started before a theme toggle finishes after it.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = Response.prototype.arrayBuffer;
+      let held = 0;
+      let release;
+      const gate = new Promise(r => { release = r; });
+      window.__releaseEncode = () => release();
+      window.__encodeStarted = 0;
+      window.__encodeDone = 0;
+      Response.prototype.arrayBuffer = async function () {
+        window.__encodeStarted++;
+        const result = await original.call(this);
+        if (held < 2) { held++; await gate; }
+        window.__encodeDone++;
+        return result;
+      };
+    });
+  });
+
+  test('the frame ends in the theme the page has when the last update lands', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/#live-aggregation');
+    await expect(page.locator('#section-4')).toHaveClass(/active/);
+    await page.waitForFunction(() => window.__encodeStarted > 0);
+
+    await page.getByRole('button', { name: 'Toggle theme' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+    await page.evaluate(() => window.__releaseEncode());
+    await page.waitForFunction(() => window.__encodeDone === window.__encodeStarted);
+    // Two frames for Lit to render whatever the updates set.
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+
+    await expect(page.locator('#live-sql-embed')).toHaveAttribute('src', /[?&]theme=nebula/);
+  });
+});
+
 test.describe('Live SQL embed', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');

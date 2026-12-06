@@ -1,12 +1,12 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { opLegend } from '../changelog-entry.js';
-import { embedUrl, playgroundUrl, playgroundTheme, type Fiddle } from '../../lib/playground-embed.js';
+import { embedUrl, encodeFiddle, playgroundUrl, playgroundTheme, type Fiddle } from '../../lib/playground-embed.js';
 
 /**
  * The same continuous aggregation the earlier slides animate, run for real on Flink in the
  * playground's embed. The embed opens no session until the reader presses Run, and never
- * autoruns: every Run opens a session on the playground's backend.
+ * autoruns: the first Run opens a session on the playground's backend, later Runs reuse it.
  */
 export const LIVE_FIDDLE: Fiddle = {
   mode: 'STREAMING',
@@ -39,9 +39,12 @@ export class SectionLiveAggregation extends LitElement {
   @state() private src = '';
   @state() private openUrl = '';
   private themeWatcher: MutationObserver | null = null;
+  // The fiddle never changes, so it is encoded once; every URL update reuses this.
+  private fragment: Promise<string> | null = null;
 
   override connectedCallback(): void {
     super.connectedCallback();
+    this.fragment ??= encodeFiddle(LIVE_FIDDLE);
     // The embed takes its theme from the URL at load, so a theme switch reloads it in the new one.
     this.themeWatcher = new MutationObserver(() => this.updateUrls());
     this.themeWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -55,10 +58,14 @@ export class SectionLiveAggregation extends LitElement {
   }
 
   private async updateUrls(): Promise<void> {
+    const fragment = await this.fragment!;
+    if (!this.isConnected) return;
+    // Read the theme after the await, not before: whichever update finishes last then publishes
+    // the theme the page has now, never one a later toggle already replaced.
     const theme = playgroundTheme(document.documentElement.getAttribute('data-theme'));
-    const [src, openUrl] = await Promise.all([embedUrl(LIVE_FIDDLE, 'changelog', theme), playgroundUrl(LIVE_FIDDLE)]);
+    const src = embedUrl(fragment, 'changelog', theme);
     if (src !== this.src) this.src = src;
-    this.openUrl = openUrl;
+    this.openUrl = playgroundUrl(fragment);
   }
 
   override render() {
