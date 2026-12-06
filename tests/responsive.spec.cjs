@@ -436,8 +436,8 @@ test.describe('Desktop Regression Testing (1025px+)', () => {
       return parseFloat(window.getComputedStyle(el).fontSize);
     });
     
-    // Desktop font size should be reasonable (premium typography uses 1.75rem = ~28px)
-    expect(fontSize).toBeGreaterThan(24);
+    // The header is a compact app bar: its title is 1.25rem (theme.css .header h1).
+    expect(fontSize).toBe(20);
   });
 
   test('should have no visual regressions in animations', async ({ page }) => {

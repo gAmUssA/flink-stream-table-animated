@@ -41,7 +41,7 @@ This document provides comprehensive information about the automated testing set
 
 ```bash
 # Install dependencies
-npm install
+bun install
 
 # Install Playwright browsers
 npx playwright install
@@ -288,7 +288,7 @@ Tests run automatically on GitHub Actions for:
 1. **Clear browser cache**: `npx playwright clean`
 2. **Reinstall browsers**: `npx playwright install --force`
 3. **Check port availability**: Ensure port 8000 is free
-4. **Update dependencies**: `npm install`
+4. **Update dependencies**: `bun install` (bun.lock is the lock file)
 
 ### Tests Failing in CI
 

@@ -60,7 +60,7 @@ The test suite validates all aspects of the dark theme implementation:
 ### Prerequisites
 
 ```bash
-npm install
+bun install
 npx playwright install
 ```
 
