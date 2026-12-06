@@ -1,231 +1,106 @@
-import { LitElement, html, css } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
+import { opLegend } from '../changelog-entry.js';
+import { embedUrl, playgroundUrl, playgroundTheme, type Fiddle } from '../../lib/playground-embed.js';
 
-interface AggRow {
-  user: string;
-  total: number;
-  count: number;
-}
-
-const demoEvents = [
-  { user: 'Alice', amount: 100 },
-  { user: 'Bob', amount: 50 },
-  { user: 'Alice', amount: 200 },
-  { user: 'Charlie', amount: 150 },
-  { user: 'Bob', amount: 100 },
-  { user: 'Alice', amount: 50 },
-  { user: 'Diana', amount: 80 },
-  { user: 'Charlie', amount: 200 },
-  { user: 'Bob', amount: 75 },
-  { user: 'Diana', amount: 120 }
-];
+/**
+ * The same continuous aggregation the earlier slides animate, run for real on Flink in the
+ * playground's embed. The embed opens no session until the reader presses Run, and never
+ * autoruns: every Run opens a session on the playground's backend.
+ */
+export const LIVE_FIDDLE: Fiddle = {
+  mode: 'STREAMING',
+  schema: `-- 12 orders from 4 users, 2 per second, so you can watch each update arrive
+CREATE TEMPORARY TABLE orders (
+    user_id INT,
+    amount INT
+) WITH (
+    'connector' = 'datagen',
+    'number-of-rows' = '12',
+    'rows-per-second' = '2',
+    'fields.user_id.min' = '1',
+    'fields.user_id.max' = '4',
+    'fields.amount.min' = '10',
+    'fields.amount.max' = '200'
+);`,
+  query: `-- Continuous aggregation: every new order updates its user's row
+SELECT
+    user_id,
+    SUM(amount) AS total,
+    COUNT(*) AS cnt
+FROM orders
+GROUP BY user_id;`,
+};
 
 @customElement('section-live-aggregation')
 export class SectionLiveAggregation extends LitElement {
   override createRenderRoot() { return this; }
 
+  @state() private src = '';
+  @state() private openUrl = '';
+  private themeWatcher: MutationObserver | null = null;
 
-  @state() private events: Array<{ user: string; amount: number }> = [];
-  @state() private aggData: Map<string, AggRow> = new Map();
-  @state() private rowAnimations: Map<string, string> = new Map();
-  @state() private isRunning = false;
-  @state() private isPaused = false;
-  private timeouts: number[] = [];
-  private currentEventIndex = 0;
-
-  private runDemo(): void {
-    if (this.isRunning && !this.isPaused) return;
-    
-    if (this.isPaused) {
-      this.isPaused = false;
-      this.continueDemo();
-      return;
-    }
-    
-    this.isRunning = true;
-    this.isPaused = false;
-    this.events = [];
-    this.aggData = new Map();
-    this.rowAnimations = new Map();
-    this.currentEventIndex = 0;
-    this.continueDemo();
-  }
-
-  private continueDemo(): void {
-    const remainingEvents = demoEvents.slice(this.currentEventIndex);
-    
-    remainingEvents.forEach((evt, index) => {
-      const actualIndex = this.currentEventIndex + index;
-      const timeout = window.setTimeout(() => {
-        if (this.isPaused) return;
-        
-        this.currentEventIndex = actualIndex + 1;
-        this.events = [...this.events, evt];
-        
-        // Auto-scroll Input Stream container
-        requestAnimationFrame(() => {
-          const inputStream = document.getElementById('agg-input');
-          if (inputStream) {
-            inputStream.scrollTop = inputStream.scrollHeight;
-          }
-        });
-        
-        const existing = this.aggData.get(evt.user);
-        if (existing) {
-          this.aggData = new Map(this.aggData).set(evt.user, {
-            user: evt.user,
-            total: existing.total + evt.amount,
-            count: existing.count + 1
-          });
-          this.rowAnimations = new Map(this.rowAnimations).set(evt.user, 'row-update');
-        } else {
-          this.aggData = new Map(this.aggData).set(evt.user, {
-            user: evt.user,
-            total: evt.amount,
-            count: 1
-          });
-          this.rowAnimations = new Map(this.rowAnimations).set(evt.user, 'row-insert');
-        }
-        
-        setTimeout(() => {
-          if (!this.isPaused) this.rowAnimations = new Map(this.rowAnimations).set(evt.user, '');
-        }, 500);
-      }, index * 1200);
-      this.timeouts.push(timeout);
-    });
-
-    const finalTimeout = window.setTimeout(() => { 
-      if (!this.isPaused) this.isRunning = false; 
-    }, remainingEvents.length * 1200 + 500);
-    this.timeouts.push(finalTimeout);
-  }
-
-  private pauseDemo(): void {
-    if (!this.isRunning || this.isPaused) return;
-    this.isPaused = true;
-    this.timeouts.forEach(t => clearTimeout(t));
-    this.timeouts = [];
-  }
-
-  private reset(): void {
-    this.timeouts.forEach(t => clearTimeout(t));
-    this.timeouts = [];
-    this.events = [];
-    this.aggData = new Map();
-    this.rowAnimations = new Map();
-    this.isRunning = false;
-    this.isPaused = false;
-    this.currentEventIndex = 0;
+  override connectedCallback(): void {
+    super.connectedCallback();
+    // The embed takes its theme from the URL at load, so a theme switch reloads it in the new one.
+    this.themeWatcher = new MutationObserver(() => this.updateUrls());
+    this.themeWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    this.updateUrls();
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.timeouts.forEach(t => clearTimeout(t));
+    this.themeWatcher?.disconnect();
+    this.themeWatcher = null;
+  }
+
+  private async updateUrls(): Promise<void> {
+    const theme = playgroundTheme(document.documentElement.getAttribute('data-theme'));
+    const [src, openUrl] = await Promise.all([embedUrl(LIVE_FIDDLE, 'changelog', theme), playgroundUrl(LIVE_FIDDLE)]);
+    if (src !== this.src) this.src = src;
+    this.openUrl = openUrl;
   }
 
   override render() {
     return html`
       <h2 class="section-title">Live SQL Aggregation</h2>
       <div class="description">
-        Watch a continuous SQL query update in real-time as new events arrive.
+        Now run it for real. This is the Flink SQL playground: press <strong>Run Query</strong> and Flink
+        executes the aggregation from the previous slides while the changelog streams in.
       </div>
 
-      <div class="visualization">
-        <!-- SQL Editor with IDE Toolbar -->
-        <div class="ide-window">
-          <div class="ide-titlebar">
-            <span class="ide-titlebar-title">live_aggregation.sql</span>
-          </div>
-          <!-- IDE Toolbar with Run/Pause/Reset buttons -->
-          <div class="ide-toolbar">
-            <div class="ide-toolbar-left">
-              <button 
-                class="ide-toolbar-btn run ${this.isRunning && !this.isPaused ? 'disabled' : ''}" 
-                @click=${this.runDemo}
-                title="${this.isPaused ? 'Resume' : 'Start Query'}"
-                ?disabled=${this.isRunning && !this.isPaused}
-              >
-                <span class="ide-toolbar-icon">▶</span>
-              </button>
-              <button 
-                class="ide-toolbar-btn pause ${!this.isRunning || this.isPaused ? 'disabled' : ''}" 
-                @click=${this.pauseDemo}
-                title="Pause"
-                ?disabled=${!this.isRunning || this.isPaused}
-              >
-                <span class="ide-toolbar-icon">⏸</span>
-              </button>
-              <button 
-                class="ide-toolbar-btn stop" 
-                @click=${this.reset}
-                title="Reset"
-              >
-                <span class="ide-toolbar-icon">↻</span>
-              </button>
-              <span class="ide-toolbar-separator"></span>
-              <span class="ide-toolbar-label">live_aggregation.sql</span>
-            </div>
-            <div class="ide-toolbar-right">
-              <span class="ide-toolbar-status ${this.isRunning ? (this.isPaused ? 'paused' : 'running') : 'ready'}">
-                ${this.isRunning ? (this.isPaused ? '⏸ Paused' : '● Running') : '○ Ready'}
-              </span>
-            </div>
-          </div>
-          <div class="ide-content">
-            <div class="ide-editor">
-              <div class="ide-line-numbers">
-                ${[1,2,3,4].map(n => html`<div class="ide-line-number">${n}</div>`)}
-              </div>
-              <div class="ide-code-content">
-                <div class="ide-code-line"><span class="comment">-- Continuous aggregation query</span></div>
-                <div class="ide-code-line"><span class="keyword">SELECT</span> user_id, <span class="function">SUM</span>(amount) <span class="keyword">AS</span> total, <span class="function">COUNT</span>(*) <span class="keyword">AS</span> cnt</div>
-                <div class="ide-code-line"><span class="keyword">FROM</span> orders</div>
-                <div class="ide-code-line"><span class="keyword">GROUP BY</span> user_id;</div>
-              </div>
-            </div>
-          </div>
+      <div class="visualization live-sql">
+        <div class="embed-frame">
+          ${this.src
+            ? html`<iframe
+                id="live-sql-embed"
+                src=${this.src}
+                title="Flink SQL playground: continuous aggregation over orders"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="clipboard-write"
+              ></iframe>`
+            : nothing}
         </div>
 
-        <div class="split-view">
-          <div>
-            <ide-window title="Input Stream (orders)">
-              <div id="agg-input" class="stream-events">
-                ${this.events.length === 0
-                  ? html`<div style="color: var(--ui-muted-text); text-align: center;">Waiting for events...</div>`
-                  : this.events.map(e => html`
-                      <div class="stream-event">
-                        <span class="event-label">+I</span>
-                        <span class="event-data">{user: "${e.user}", amount: ${e.amount}}</span>
-                      </div>
-                    `)
-                }
-              </div>
-            </ide-window>
+        <div class="live-sql-guide">
+          <div class="live-sql-watch">
+            <strong>What to watch for</strong>
+            <ul>
+              <li>A user's first order is an insert.</li>
+              <li>Every later order for that user retracts the old row, then emits the updated one.</li>
+              <li>The Table tab shows the result those events add up to.</li>
+            </ul>
           </div>
-          <div>
-            <ide-window title="Query Result (live updating)">
-              <div class="table-container">
-                <table>
-                  <thead><tr><th>user_id</th><th>total</th><th>cnt</th></tr></thead>
-                  <tbody id="agg-result-body">
-                    ${this.aggData.size === 0
-                      ? html`<tr><td colspan="3" style="text-align: center; color: var(--ui-muted-text);">Run to see results</td></tr>`
-                      : Array.from(this.aggData.values()).map(row => html`
-                          <tr class="${this.rowAnimations.get(row.user) || ''}">
-                            <td>${row.user}</td><td>$${row.total}</td><td>${row.count}</td>
-                          </tr>
-                        `)
-                    }
-                  </tbody>
-                </table>
-              </div>
-            </ide-window>
-          </div>
+          ${opLegend(['insert', 'update-before', 'update-after'])}
         </div>
 
         <div class="info-box">
-          <strong>Continuous Query:</strong> The aggregation result updates instantly as each new event arrives.
-          In production, this query runs 24/7 with sub-second latency.
+          <strong>Runs on a shared Flink cluster.</strong> The first Run after a quiet spell can take up to
+          about 40 seconds while the cluster wakes up. Want to change the query?
+          ${this.openUrl
+            ? html`<a id="live-sql-open" href=${this.openUrl} target="_blank" rel="noopener">Open it in the full playground</a>.`
+            : nothing}
         </div>
       </div>
     `;

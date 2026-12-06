@@ -1,5 +1,5 @@
 // @ts-check
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./fixtures.cjs');
 
 test.describe('Keyboard Navigation', () => {
   test.beforeEach(async ({ page }) => {

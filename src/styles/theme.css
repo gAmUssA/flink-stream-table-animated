@@ -515,6 +515,32 @@ nav-bar {
     margin: 0 0 20px 0;
 }
 
+/* Live SQL: the playground's embed (sql.selectstar.stream/embed.html) in a pane */
+.embed-frame {
+    border: 1px solid var(--border-2);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--editor-bg);
+    box-shadow: var(--shadow);
+}
+.embed-frame iframe {
+    display: block;
+    width: 100%;
+    height: 520px;
+    border: 0;
+}
+@media (max-width: 768px) { .embed-frame iframe { height: 600px; } }
+.live-sql-guide {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    margin-top: 16px;
+}
+.live-sql-guide .legend { margin-top: 0; }
+.live-sql-watch strong { font-size: 0.9rem; color: var(--text); }
+.live-sql-watch ul { margin: 6px 0 0 18px; }
+.live-sql-watch li { font-size: 0.95rem; line-height: 1.6; color: var(--text-2); }
+.info-box a { color: var(--accent-text); font-weight: 600; }
+.info-box a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* Panels: the playground's pane look */
 .ide-window {
     background: var(--ide-bg);

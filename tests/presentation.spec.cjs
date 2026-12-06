@@ -1,5 +1,5 @@
 // @ts-check
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./fixtures.cjs');
 
 test.describe('Slide-Based Layout', () => {
   test.beforeEach(async ({ page }) => {
@@ -347,35 +347,7 @@ test.describe('Slide-Based Layout', () => {
       });
     });
 
-    test.describe('Live Aggregation Section', () => {
-      test('should have IDE toolbar in live_aggregation.sql window', async ({ page }) => {
-        await page.goto('/#live-aggregation');
-        
-        const toolbar = page.locator('section-live-aggregation .ide-toolbar');
-        await expect(toolbar).toBeVisible();
-      });
-
-      test('should run live aggregation demo', async ({ page }) => {
-        await page.goto('/#live-aggregation');
-        
-        await page.locator('section-live-aggregation .ide-toolbar-btn.run').click();
-        
-        const status = page.locator('section-live-aggregation .ide-toolbar-status');
-        await expect(status).toContainText('Running');
-      });
-
-      test('should update result table as events arrive', async ({ page }) => {
-        await page.goto('/#live-aggregation');
-        
-        await page.locator('section-live-aggregation .ide-toolbar-btn.run').click();
-        
-        await page.waitForTimeout(1500);
-        
-        const tableRows = page.locator('section-live-aggregation .table-container tbody tr');
-        const rowCount = await tableRows.count();
-        expect(rowCount).toBeGreaterThan(0);
-      });
-    });
+    // The Live SQL slide is the playground's embed now: tests/live-sql.spec.cjs.
   });
 
   test.describe('Glassmorphism Button Styling', () => {

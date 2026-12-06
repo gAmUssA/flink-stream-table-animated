@@ -1,5 +1,5 @@
 // @ts-check
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./fixtures.cjs');
 
 test.describe('Mobile Layouts (320px - 480px)', () => {
   test.beforeEach(async ({ page }) => {
@@ -278,15 +278,13 @@ test.describe('Tablet Layouts (481px - 1024px)', () => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/#live-aggregation');
     
-    const buttons = await page.locator('#section-4 .controls .btn').all();
-    
-    for (const button of buttons) {
-      await expect(button).toBeVisible();
-      const box = await button.boundingBox();
-      if (box) {
-        expect(box.height).toBeGreaterThanOrEqual(40);
-      }
-    }
+    // The Live SQL embed fits the tablet width; its controls are the playground's own.
+    const frame = page.locator('#live-sql-embed');
+    await expect(frame).toBeVisible();
+    const box = await frame.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(768);
   });
 
   test('should test all sections in tablet portrait', async ({ page }) => {
@@ -446,21 +444,17 @@ test.describe('Desktop Regression Testing (1025px+)', () => {
     // Wait for section to be active
     await page.waitForSelector('#section-4.active');
     
-    // Start aggregation
-    const startButton = page.locator('section-live-aggregation .ide-toolbar-btn.run');
-    await expect(startButton).toBeVisible({ timeout: 10000 });
-    await startButton.click();
-    await page.waitForTimeout(3000);
-    
-    // Check table is populated (correct table body id is agg-result-body)
-    const tableRows = await page.locator('#agg-result-body tr').count();
-    expect(tableRows).toBeGreaterThan(0);
-    
-    // Check input stream has events
-    const inputStream = page.locator('#agg-input');
-    await expect(inputStream).toBeVisible();
-    const hasContent = await inputStream.evaluate(el => el.textContent.trim().length > 0);
-    expect(hasContent).toBe(true);
+    // The Live SQL embed fills its pane at desktop width. Layout sizes, not bounding boxes:
+    // the slide's reveal animation scales the section while it runs.
+    const frame = page.locator('#live-sql-embed');
+    await expect(frame).toBeVisible();
+    const sizes = await page.evaluate(() => {
+      const iframe = document.getElementById('live-sql-embed');
+      const pane = iframe.parentElement;
+      return { height: iframe.offsetHeight, width: iframe.offsetWidth, paneInner: pane.clientWidth };
+    });
+    expect(sizes.height).toBe(520);
+    expect(sizes.width).toBe(sizes.paneInner);
   });
 
   test('should maintain code block styling on desktop', async ({ page }) => {
