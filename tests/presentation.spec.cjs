@@ -21,7 +21,8 @@ test.describe('Slide-Based Layout', () => {
 
     test('should display correct initial progress', async ({ page }) => {
       const progress = page.locator('slide-controls .progress');
-      await expect(progress).toContainText('1 / 6');
+      // The progress label names the slide (slide-controls.ts), not "n / 6".
+      await expect(progress).toContainText('Core Concepts');
     });
   });
 
@@ -108,7 +109,7 @@ test.describe('Slide-Based Layout', () => {
       await page.keyboard.press('ArrowRight');
       
       const progress = page.locator('slide-controls .progress');
-      await expect(progress).toContainText('2 / 6');
+      await expect(progress).toContainText('Stream → Table');
     });
 
     test('should navigate with next button click', async ({ page }) => {
