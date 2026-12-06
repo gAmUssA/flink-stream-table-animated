@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
-    "test:headed": "playwright test --headed"
+    "test:headed": "playwright test --headed",
+    "test:contract": "playwright test -c playwright.contract.config.cjs"
   },
   "dependencies": {
     "lit": "^3.3.3"
