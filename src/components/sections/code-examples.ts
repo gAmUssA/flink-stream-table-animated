@@ -352,11 +352,6 @@ export class SectionCodeExamples extends LitElement {
         <!-- Terminal Window -->
         <div class="terminal-window">
           <div class="terminal-header">
-            <div class="terminal-header-buttons">
-              <span class="terminal-header-btn close"></span>
-              <span class="terminal-header-btn minimize"></span>
-              <span class="terminal-header-btn maximize"></span>
-            </div>
             <span class="terminal-header-title">Flink SQL Client</span>
           </div>
           <div class="terminal-body" id="terminal-output">

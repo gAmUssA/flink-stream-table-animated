@@ -24,165 +24,6 @@ export class SectionChangelogTypes extends LitElement {
     return this.expandedPanels.has(panelId);
   }
 
-  // Styles in theme.css
-  private _unused = `
-    :host { display: block; }
-
-    .section-title {
-      font-size: 1.5em;
-      color: var(--text-heading);
-      margin-bottom: 20px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    .description {
-      background: var(--bg-tertiary);
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 30px;
-      font-size: 0.95em;
-      color: var(--text-secondary);
-      text-align: center;
-      border: 1px solid var(--border-primary);
-    }
-
-    .visualization {
-      background: var(--bg-tertiary);
-      border: 1px solid var(--border-primary);
-      border-radius: 8px;
-      padding: 30px;
-    }
-
-    .stream-types-grid {
-      display: grid;
-      gap: 20px;
-    }
-
-    .stream-type-card {
-      background: var(--ide-bg);
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--ide-border);
-    }
-
-    .stream-type-header {
-      display: flex;
-      align-items: center;
-      background: var(--ide-tab-bg);
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--ide-border);
-      gap: 12px;
-    }
-
-    .stream-type-header .buttons {
-      display: flex;
-      gap: 6px;
-    }
-
-    .stream-type-header .window-btn {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: none;
-      padding: 0;
-    }
-
-    .stream-type-header .window-btn.close { background: #ff5f56; }
-    .stream-type-header .window-btn.minimize { background: #ffbd2e; }
-    .stream-type-header .window-btn.maximize { background: #27c93f; }
-
-    .stream-type-header .title {
-      flex: 1;
-      text-align: center;
-      font-size: 0.8em;
-      color: var(--ide-text-muted);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .stream-type-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    @media (max-width: 600px) {
-      .stream-type-content {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .code-panel {
-      padding: 16px;
-      background: var(--bg-code);
-      border-right: 1px solid var(--bg-code-border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85em;
-      line-height: 1.6;
-    }
-
-    .code-line {
-      white-space: pre;
-      color: var(--code-text);
-    }
-
-    .keyword { color: var(--code-keyword); }
-    .function { color: var(--code-function); }
-
-    .output-panel {
-      padding: 16px;
-      background: var(--bg-code);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85em;
-    }
-
-    .output-line {
-      margin: 4px 0;
-    }
-
-    .insert-color { color: var(--legend-insert); }
-    .update-before-color { color: var(--legend-update-before); }
-    .update-after-color { color: var(--legend-update-after); }
-    .delete-color { color: #f85149; }
-
-    .stream-type-footer {
-      padding: 12px 16px;
-      font-size: 0.85em;
-      border-top: 1px solid var(--ide-border);
-    }
-
-    .stream-type-footer strong {
-      font-weight: 600;
-    }
-
-    .footer-insert {
-      background: var(--stream-insert-bg);
-      color: var(--stream-insert-heading);
-    }
-
-    .footer-retract {
-      background: var(--stream-retract-bg);
-      color: var(--stream-retract-heading);
-    }
-
-    .footer-upsert {
-      background: var(--stream-upsert-bg);
-      color: var(--stream-upsert-heading);
-    }
-
-    .info-box {
-      background: var(--info-bg);
-      border-left: 3px solid var(--info-border);
-      padding: 12px 16px;
-      margin-top: 25px;
-      border-radius: 6px;
-      font-size: 0.9em;
-      color: var(--text-secondary);
-    }
-
-    .info-box strong {
-      color: var(--info-text);
-    }
-  `;
 
   override render() {
     return html`
@@ -196,11 +37,6 @@ export class SectionChangelogTypes extends LitElement {
           <!-- Insert-Only -->
           <div class="stream-type-card">
             <div class="stream-type-header collapsible-header" @click=${() => this.togglePanel('insert')}>
-              <div class="buttons">
-                <span class="window-btn close"></span>
-                <span class="window-btn minimize"></span>
-                <span class="window-btn maximize"></span>
-              </div>
               <span class="title">Insert-Only (Append)</span>
               <span class="collapse-icon ${this.isPanelExpanded('insert') ? 'expanded' : ''}">&rsaquo;</span>
             </div>
@@ -211,13 +47,13 @@ export class SectionChangelogTypes extends LitElement {
                     <div class="code-line"><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> orders</div>
                     <div class="code-line"><span class="keyword">WHERE</span> amount > 100;</div>
                   </div>
-                  <div class="output-panel">
-                    <div class="output-line insert-color">+I[Alice, 150]</div>
-                    <div class="output-line insert-color">+I[Bob, 200]</div>
-                    <div class="output-line insert-color">+I[Alice, 300]</div>
-                    <div class="output-line insert-color">+I[Charlie, 250]</div>
-                    <div class="output-line insert-color">+I[Diana, 180]</div>
-                    <div class="output-line insert-color">+I[Bob, 400]</div>
+                  <div class="output-panel rv-log">
+                    <changelog-entry operation="insert" data="Alice, 150"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, 200"></changelog-entry>
+                    <changelog-entry operation="insert" data="Alice, 300"></changelog-entry>
+                    <changelog-entry operation="insert" data="Charlie, 250"></changelog-entry>
+                    <changelog-entry operation="insert" data="Diana, 180"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, 400"></changelog-entry>
                   </div>
                 </div>
                 <div class="stream-type-footer footer-insert">
@@ -230,11 +66,6 @@ export class SectionChangelogTypes extends LitElement {
           <!-- Retract -->
           <div class="stream-type-card">
             <div class="stream-type-header collapsible-header" @click=${() => this.togglePanel('retract')}>
-              <div class="buttons">
-                <span class="window-btn close"></span>
-                <span class="window-btn minimize"></span>
-                <span class="window-btn maximize"></span>
-              </div>
               <span class="title">Retract Stream</span>
               <span class="collapse-icon ${this.isPanelExpanded('retract') ? 'expanded' : ''}">&rsaquo;</span>
             </div>
@@ -246,15 +77,15 @@ export class SectionChangelogTypes extends LitElement {
                     <div class="code-line"><span class="keyword">FROM</span> orders</div>
                     <div class="code-line"><span class="keyword">GROUP BY</span> user_id;</div>
                   </div>
-                  <div class="output-panel">
-                    <div class="output-line insert-color">+I[Alice, 100]</div>
-                    <div class="output-line update-before-color">-U[Alice, 100]</div>
-                    <div class="output-line update-after-color">+U[Alice, 300]</div>
-                    <div class="output-line insert-color">+I[Bob, 50]</div>
-                    <div class="output-line update-before-color">-U[Alice, 300]</div>
-                    <div class="output-line update-after-color">+U[Alice, 450]</div>
-                    <div class="output-line update-before-color">-U[Bob, 50]</div>
-                    <div class="output-line update-after-color">+U[Bob, 150]</div>
+                  <div class="output-panel rv-log">
+                    <changelog-entry operation="insert" data="Alice, 100"></changelog-entry>
+                    <changelog-entry operation="update-before" data="Alice, 100"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, 300"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, 50"></changelog-entry>
+                    <changelog-entry operation="update-before" data="Alice, 300"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, 450"></changelog-entry>
+                    <changelog-entry operation="update-before" data="Bob, 50"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Bob, 150"></changelog-entry>
                   </div>
                 </div>
                 <div class="stream-type-footer footer-retract">
@@ -267,11 +98,6 @@ export class SectionChangelogTypes extends LitElement {
           <!-- Upsert -->
           <div class="stream-type-card">
             <div class="stream-type-header collapsible-header" @click=${() => this.togglePanel('upsert')}>
-              <div class="buttons">
-                <span class="window-btn close"></span>
-                <span class="window-btn minimize"></span>
-                <span class="window-btn maximize"></span>
-              </div>
               <span class="title">Upsert Stream (with Primary Key)</span>
               <span class="collapse-icon ${this.isPanelExpanded('upsert') ? 'expanded' : ''}">&rsaquo;</span>
             </div>
@@ -284,13 +110,13 @@ export class SectionChangelogTypes extends LitElement {
                     <div class="code-line"><span class="keyword">FROM</span> orders</div>
                     <div class="code-line"><span class="keyword">GROUP BY</span> user_id;</div>
                   </div>
-                  <div class="output-panel">
-                    <div class="output-line insert-color">+I[Alice, 100]</div>
-                    <div class="output-line update-after-color">+U[Alice, 300]</div>
-                    <div class="output-line insert-color">+I[Bob, 50]</div>
-                    <div class="output-line update-after-color">+U[Alice, 450]</div>
-                    <div class="output-line update-after-color">+U[Bob, 150]</div>
-                    <div class="output-line delete-color">-D[Bob, 150]</div>
+                  <div class="output-panel rv-log">
+                    <changelog-entry operation="insert" data="Alice, 100"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, 300"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, 50"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, 450"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Bob, 150"></changelog-entry>
+                    <changelog-entry operation="delete" data="Bob, 150"></changelog-entry>
                   </div>
                 </div>
                 <div class="stream-type-footer footer-upsert">
@@ -303,11 +129,6 @@ export class SectionChangelogTypes extends LitElement {
           <!-- Upsert Source -->
           <div class="stream-type-card">
             <div class="stream-type-header collapsible-header" @click=${() => this.togglePanel('upsert-source')}>
-              <div class="buttons">
-                <span class="window-btn close"></span>
-                <span class="window-btn minimize"></span>
-                <span class="window-btn maximize"></span>
-              </div>
               <span class="title">Upsert Source (Compacted Topic)</span>
               <span class="collapse-icon ${this.isPanelExpanded('upsert-source') ? 'expanded' : ''}">&rsaquo;</span>
             </div>
@@ -323,17 +144,17 @@ export class SectionChangelogTypes extends LitElement {
                     <div class="code-line">  <span class="string">'connector'</span> = <span class="string">'upsert-kafka'</span></div>
                     <div class="code-line">);</div>
                   </div>
-                  <div class="output-panel">
+                  <div class="output-panel rv-log">
                     <div class="output-line comment-color">-- Kafka messages:</div>
                     <div class="output-line muted-color">{Alice, Laptop}</div>
                     <div class="output-line muted-color">{Bob, Mouse}</div>
                     <div class="output-line muted-color">{Alice, Keyboard}</div>
                     <div class="output-line muted-color">{Bob, null}</div>
                     <div class="output-line comment-color">-- Changelog:</div>
-                    <div class="output-line insert-color">+I[Alice, Laptop]</div>
-                    <div class="output-line insert-color">+I[Bob, Mouse]</div>
-                    <div class="output-line update-after-color">+U[Alice, Keyboard]</div>
-                    <div class="output-line delete-color">-D[Bob, null]</div>
+                    <changelog-entry operation="insert" data="Alice, Laptop"></changelog-entry>
+                    <changelog-entry operation="insert" data="Bob, Mouse"></changelog-entry>
+                    <changelog-entry operation="update-after" data="Alice, Keyboard"></changelog-entry>
+                    <changelog-entry operation="delete" data="Bob, null"></changelog-entry>
                   </div>
                 </div>
                 <div class="stream-type-footer footer-upsert">

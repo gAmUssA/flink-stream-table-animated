@@ -10,11 +10,11 @@ The test suite validates all aspects of the dark theme implementation:
 
 1. **Initial Load with System Preferences**
    - Verifies light theme loads by default when system preference is light
-   - Checks correct icon display (🌙 for light mode)
+   - Checks the icon names the current theme (sun in light mode)
 
 2. **Toggle Button Functionality**
    - Tests theme switching between light and dark modes
-   - Validates icon updates (🌙 ↔ ☀️)
+   - Validates icon updates (sun ↔ moon)
    - Confirms localStorage persistence
 
 3. **localStorage Persistence**

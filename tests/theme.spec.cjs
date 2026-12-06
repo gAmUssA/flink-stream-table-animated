@@ -1,5 +1,5 @@
 // @ts-check
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./fixtures.cjs');
 
 test.describe('Dark Theme Functionality', () => {
   test.beforeEach(async ({ page }) => {
@@ -13,11 +13,11 @@ test.describe('Dark Theme Functionality', () => {
     await page.goto('/');
     
     const theme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    const icon = await page.locator('.theme-icon').textContent();
+    const icon = await page.locator('.theme-icon').getAttribute('data-icon');
     const savedTheme = await page.evaluate(() => localStorage.getItem('theme-preference'));
     
     expect(theme).toBe('light');
-    expect(icon).toBe('🌙');
+    expect(icon).toBe('sun');
     expect(savedTheme).toBeNull();
   });
 
@@ -28,11 +28,11 @@ test.describe('Dark Theme Functionality', () => {
     await page.getByRole('button', { name: 'Toggle theme' }).click();
     
     const theme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    const icon = await page.locator('.theme-icon').textContent();
+    const icon = await page.locator('.theme-icon').getAttribute('data-icon');
     const savedTheme = await page.evaluate(() => localStorage.getItem('theme-preference'));
     
     expect(theme).toBe('dark');
-    expect(icon).toBe('☀️');
+    expect(icon).toBe('moon');
     expect(savedTheme).toBe('dark');
   });
 
@@ -46,10 +46,10 @@ test.describe('Dark Theme Functionality', () => {
     await page.reload();
     
     const theme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    const icon = await page.locator('.theme-icon').textContent();
+    const icon = await page.locator('.theme-icon').getAttribute('data-icon');
     
     expect(theme).toBe('dark');
-    expect(icon).toBe('☀️');
+    expect(icon).toBe('moon');
   });
 
   test('should revert to system preference when localStorage is cleared', async ({ page }) => {
@@ -72,19 +72,15 @@ test.describe('Dark Theme Functionality', () => {
   test('should have proper keyboard accessibility', async ({ page }) => {
     await page.goto('/');
     
-    // Tab to theme toggle button
-    await page.keyboard.press('Tab');
+    // Tab to the theme toggle. The header's Playground link comes first in Chromium and Firefox;
+    // WebKit skips links on Tab by default, so it reaches the toggle in one press.
+    let focusedId = '';
+    for (let i = 0; i < 2 && focusedId !== 'theme-toggle'; i++) {
+      await page.keyboard.press('Tab');
+      focusedId = await page.evaluate(() => document.activeElement.id);
+    }
     
-    // Check if button is focused
-    const focusedElement = await page.evaluate(() => {
-      const focused = document.activeElement;
-      return {
-        tagName: focused.tagName,
-        id: focused.id
-      };
-    });
-    
-    expect(focusedElement.id).toBe('theme-toggle');
+    expect(focusedId).toBe('theme-toggle');
     
     // Toggle with Enter key
     await page.keyboard.press('Enter');
