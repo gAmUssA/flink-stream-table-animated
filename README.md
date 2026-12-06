@@ -103,8 +103,12 @@ backend, and only once a reader presses Run:
 - A reader's first Run opens a session on that backend; later Runs reuse it until the frame reloads (a theme switch reloads it). Each open session counts against the backend's session and memory limits.
 - If the playground is down, only the Live SQL slide is affected.
 
-Tests never reach the playground: `tests/fixtures.cjs` stubs its origin. See
-[ADR 0001](docs/adr/0001-embed-the-playground.md) for the contract this site relies on.
+The main suite never reaches the playground: `tests/fixtures.cjs` stubs its origin. A separate
+contract check, `bun run test:contract`, loads the real embed with the slide's URL and checks that
+the playground decodes the fiddle and honours `tab` and `theme`. It never presses Run, so it opens no
+session. CI runs it daily and on every pull request (`.github/workflows/playground-contract.yml`).
+Before changing the playground's embed, read [ADR 0001](docs/adr/0001-embed-the-playground.md) for
+the contract this site relies on.
 
 ## Dark Theme
 

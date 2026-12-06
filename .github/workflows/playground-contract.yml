@@ -1,0 +1,52 @@
+name: Playground Contract
+
+# The Live SQL slide frames the real playground (sql.selectstar.stream/embed.html). The main test
+# workflow stubs the playground, so this one loads the real embed to catch a playground change that
+# breaks the slide. It never presses Run, so it opens no Flink session.
+# See docs/adr/0001-embed-the-playground.md.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  contract:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Bun
+      uses: oven-sh/setup-bun@v1
+      with:
+        bun-version: latest
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Install dependencies
+      run: bun install
+
+    - name: Build application
+      run: bun run build
+
+    - name: Install Playwright Chromium
+      run: npx playwright install --with-deps chromium
+
+    - name: Check the playground embed contract
+      run: npm run test:contract
+
+    - name: Upload report
+      uses: actions/upload-artifact@v4
+      if: failure()
+      with:
+        name: playground-contract-report
+        path: playwright-report-contract/
+        retention-days: 14

@@ -25,3 +25,4 @@ dist/
 
 # Bun
 bun.lockb
+playwright-report-contract/

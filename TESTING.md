@@ -18,7 +18,15 @@ This document provides comprehensive information about the automated testing set
 **Total Tests**: 113 per browser (Chromium, Firefox, WebKit)
 
 Every spec imports `test` from `tests/fixtures.cjs`, which answers requests to
-`https://sql.selectstar.stream` with a stub page: no test reaches the live playground.
+`https://sql.selectstar.stream` with a stub page: no test in this suite reaches the live playground.
+
+### Playground contract check
+
+`tests/contract/playground-embed.contract.cjs` (2 tests, Chromium, `bun run test:contract`) is the
+one check that loads the real playground. A stub proves only the URL's shape; this proves the
+playground still accepts it: the embed reports "Fiddle loaded from link", shows the slide's query,
+and applies the requested theme and tab. It never presses Run. It runs in
+`.github/workflows/playground-contract.yml` daily and on pull requests.
 
 ---
 
