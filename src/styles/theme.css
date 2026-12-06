@@ -155,9 +155,9 @@
     --shadow-lg: var(--shadow);
     --shadow-ide: var(--shadow);
 
-    --feature-stream-bg: color-mix(in oklab, var(--accent) 10%, var(--surface));
+    --feature-stream-bg: color-mix(in oklab, var(--accent) 6%, var(--surface));
     --feature-stream-heading: var(--accent-text);
-    --feature-table-bg: color-mix(in oklab, var(--tk-ty) 10%, var(--surface));
+    --feature-table-bg: color-mix(in oklab, var(--tk-ty) 6%, var(--surface));
     --feature-table-heading: var(--tk-ty);
     --feature-flexibility-bg: color-mix(in oklab, var(--op-i) 10%, var(--surface));
     --feature-flexibility-heading: var(--op-i);
@@ -754,7 +754,7 @@ changelog-entry { display: block; }
 .table-box { background: var(--feature-table-bg); }
 .table-box h3 { color: var(--feature-table-heading); margin-bottom: 12px; font-size: 1.1em; }
 .duality-box p { color: var(--ui-neutral-text); font-size: 0.9em; }
-.duality-box code { display: block; margin-top: 10px; font-size: 0.8em; color: var(--code-comment); }
+.duality-box code { display: block; margin-top: 10px; font-size: 0.8em; color: var(--text-2); }
 .duality-arrow {
     display: inline-block;
     font-size: 2.5rem;
