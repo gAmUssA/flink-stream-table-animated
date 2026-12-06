@@ -12,9 +12,9 @@ This document provides comprehensive information about the automated testing set
 | Presentation Mode | `tests/presentation.spec.cjs` | 41 |
 | Responsive Design | `tests/responsive.spec.cjs` | 33 |
 | Keyboard Navigation | `tests/keyboard-navigation.spec.cjs` | 19 |
-| Live SQL Embed | `tests/live-sql.spec.cjs` | 7 |
+| Live SQL Embed | `tests/live-sql.spec.cjs` | 8 |
 
-**Total Tests**: 110 per browser (Chromium, Firefox, WebKit)
+**Total Tests**: 111 per browser (Chromium, Firefox, WebKit)
 
 Every spec imports `test` from `tests/fixtures.cjs`, which answers requests to
 `https://sql.selectstar.stream` with a stub page: no test reaches the live playground.
@@ -331,7 +331,7 @@ Tests run automatically on GitHub Actions for:
 
 **Location**: `tests/presentation.spec.cjs`
 
-**Total Tests**: 52
+**Total Tests**: 41
 
 **Coverage Areas**:
 
@@ -356,7 +356,7 @@ Tests run automatically on GitHub Actions for:
 
 **Location**: `tests/responsive.spec.cjs`
 
-**Total Tests**: 41
+**Total Tests**: 33
 
 **Coverage Areas**:
 

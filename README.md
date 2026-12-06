@@ -100,7 +100,7 @@ backend, and only once a reader presses Run:
 
 - The embed opens no Flink session on load and never autoruns.
 - The playground's backend sleeps when idle, so the first Run after a quiet spell can take about 40 seconds.
-- Each Run opens a session on that backend and counts against its session and memory limits.
+- A reader's first Run opens a session on that backend; later Runs reuse it until the frame reloads (a theme switch reloads it). Each open session counts against the backend's session and memory limits.
 - If the playground is down, only the Live SQL slide is affected.
 
 Tests never reach the playground: `tests/fixtures.cjs` stubs its origin. See

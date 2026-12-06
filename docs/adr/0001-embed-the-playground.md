@@ -48,8 +48,9 @@ Options considered for Live SQL:
 - Harder: the Live SQL slide depends on the playground being up. If it is down, that slide shows
   the embed's error and every other slide still works.
 - Cost: the playground's backend sleeps when idle, so the first Run after a quiet spell can wait
-  about 40 seconds. Every Run opens a session and counts against that backend's session and memory
-  limits. Check its capacity before promoting the tutorial to a large audience.
+  about 40 seconds. A reader's first Run opens a session and later Runs reuse it until the frame
+  reloads, which a theme switch does. Each open session counts against that backend's session and
+  memory limits. Check its capacity before promoting the tutorial to a large audience.
 - Must honor: the playground's embed contract, which is `embed.html`, the `tab` and `theme` values,
   the `f=v1.` fragment format and framing allowed for that path only. A change to any of these on the
   playground side breaks this slide. `tests/live-sql.spec.cjs` pins the shape this site sends.
