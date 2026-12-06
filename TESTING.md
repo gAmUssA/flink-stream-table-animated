@@ -13,8 +13,9 @@ This document provides comprehensive information about the automated testing set
 | Responsive Design | `tests/responsive.spec.cjs` | 33 |
 | Keyboard Navigation | `tests/keyboard-navigation.spec.cjs` | 19 |
 | Live SQL Embed | `tests/live-sql.spec.cjs` | 8 |
+| Text Contrast | `tests/contrast.spec.cjs` | 2 |
 
-**Total Tests**: 111 per browser (Chromium, Firefox, WebKit)
+**Total Tests**: 113 per browser (Chromium, Firefox, WebKit)
 
 Every spec imports `test` from `tests/fixtures.cjs`, which answers requests to
 `https://sql.selectstar.stream` with a stub page: no test reaches the live playground.
